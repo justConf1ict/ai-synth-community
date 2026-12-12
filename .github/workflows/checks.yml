@@ -53,6 +53,16 @@ jobs:
           java-version: '21'
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - name: Configure Maven Central for this runner
+        run: |
+          # Shared runners can receive 429 responses during sbt bootstrap, before build.sbt loads.
+          cat > "$RUNNER_TEMP/sbt-repositories" <<'EOF'
+          [repositories]
+            local
+            central-mirror: https://maven-central.storage-download.googleapis.com/maven2/
+            central-apache: https://repo.maven.apache.org/maven2/
+          EOF
+          echo "SBT_OPTS=-Dsbt.override.build.repos=true -Dsbt.repository.config=$RUNNER_TEMP/sbt-repositories" >> "$GITHUB_ENV"
       - run: sbt -batch test
       - name: Check the HTTP API against temporary PostgreSQL and a local provider fixture
         env:
