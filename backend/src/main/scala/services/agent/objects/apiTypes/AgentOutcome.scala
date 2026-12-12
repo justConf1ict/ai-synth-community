@@ -1,6 +1,6 @@
 package services.agent.objects.apiTypes
 
-import io.circe.{Encoder, Json}
+import io.circe.{Decoder, Encoder, Json}
 import io.circe.syntax.*
 import services.synth.objects.compilation.{CompiledDspGraph, SynthDiagnostic}
 import services.synth.objects.patch.RevisionId
@@ -20,4 +20,17 @@ object AgentOutcome:
       case AgentOutcome.ProviderUnavailable(message) => Json.obj("message" -> message.asJson)
       case AgentOutcome.RevisionConflict => Json.obj()
     content.deepMerge(Json.obj("status" -> outcome.status.asJson))
+  }
+
+  given Decoder[AgentOutcome] = Decoder.instance { cursor =>
+    cursor.get[AgentStatus]("status").flatMap {
+      case AgentStatus.Applied =>
+        for
+          id <- cursor.get[RevisionId]("revisionId")
+          graph <- cursor.get[CompiledDspGraph]("graph")
+        yield Applied(id, graph)
+      case AgentStatus.Rejected => cursor.get[List[SynthDiagnostic]]("diagnostics").map(Rejected.apply)
+      case AgentStatus.ProviderUnavailable => cursor.get[String]("message").map(ProviderUnavailable.apply)
+      case AgentStatus.RevisionConflict => Right(RevisionConflict)
+    }
   }

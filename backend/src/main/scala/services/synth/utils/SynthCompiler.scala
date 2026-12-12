@@ -4,7 +4,7 @@ import io.circe.syntax.*
 import services.synth.objects.compilation.{CompiledDspGraph, SynthDiagnostic}
 import services.synth.objects.lfo.{Lfo, LfoShape, LfoSlot}
 import services.synth.objects.oscillator.{OscSlot, Oscillator, Wavetable, WavetableSource}
-import services.synth.objects.patch.{Adsr, PatchOp, SynthPatch}
+import services.synth.objects.patch.{Adsr, Filter, PatchOp, SynthPatch}
 import services.synth.objects.modulation.ModulationRoute.{AudioRoute, ControlRoute}
 import services.synth.objects.modulation.{ControlSource, EnvelopeSlot}
 import services.synth.objects.compilation.SynthDiagnostic.*
@@ -24,6 +24,12 @@ private[synth] object SynthCompiler:
 
   private[synth] def validateAndCompile(patch: SynthPatch): Either[List[SynthDiagnostic], CompiledDspGraph] =
     compile(patch, Map.empty)
+
+  /** Recheck computed fields, oscillator order and routing before trusting a serialized graph. */
+  private[synth] def checkDecodedGraph(graph: CompiledDspGraph): Either[String, CompiledDspGraph] =
+    val patch = SynthPatch(graph.oscA, graph.oscB, Filter(graph.cutoffHz, graph.resonance),
+      graph.amplitudeEnvelope, graph.modEnvelopes, graph.lfos, graph.routes)
+    Either.cond(validateAndCompile(patch).contains(graph), graph, "Inconsistent or unsupported DSP graph")
 
   private def sourceActive(patch: SynthPatch, source: ControlSource): Boolean = source match
     case ControlSource.Lfo(slot) => patch.lfos.exists(_.slot == slot)

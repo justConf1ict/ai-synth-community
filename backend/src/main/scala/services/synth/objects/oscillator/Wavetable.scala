@@ -1,12 +1,15 @@
 package services.synth.objects.oscillator
 
-import io.circe.generic.semiauto.deriveEncoder
-import io.circe.Encoder
+import io.circe.generic.semiauto.{deriveDecoder, deriveEncoder}
+import io.circe.{Decoder, Encoder}
 
 final case class Wavetable(id: WavetableSource, format: FrameFormat, frames: Vector[Vector[Double]])
 
 object Wavetable:
   given Encoder.AsObject[Wavetable] = deriveEncoder
+  given Decoder[Wavetable] = deriveDecoder[Wavetable].emap { table =>
+    Either.cond(resolve(table.id) == table, table, "Wavetable data does not match the declared source")
+  }
 
   def resolve(source: WavetableSource): Wavetable = source match
     case WavetableSource.Builtin(WavetableId.Basic) => Wavetable(source, FrameFormat.SineHarmonics, Vector(

@@ -9,6 +9,24 @@ const files = (await readdir(root, { recursive: true }))
   .filter(path => path.endsWith('.scala'))
   .map(path => join(root, path))
 
+test('each public response type owns both JSON directions', async () => {
+  let checked = 0
+  for (const file of files) {
+    const path = relative(root, file)
+    const [, folder, group, name] = path.split(sep)
+    if (folder !== 'objects' || group !== 'apiTypes') continue
+    const type = name.replace(/\.scala$/, '')
+    const source = await readFile(file, 'utf8')
+    assert.ok(source.includes('object ' + type + ':'), path)
+    for (const kind of ['Encoder', 'Decoder']) {
+      assert.ok(source.includes('given ' + kind + '[' + type + ']') ||
+        source.includes('given Codec.AsObject[' + type + ']'), path + ' is missing ' + kind)
+    }
+    checked++
+  }
+  assert.ok(checked > 0)
+})
+
 test('each business message has its own plan and service-local helpers', async () => {
   let messages = 0
   for (const file of files) {
