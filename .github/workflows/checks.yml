@@ -24,6 +24,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Check the stereo piano and its mono downmix
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audio-check"
+          "$RUNNER_TEMP/audio-check/bin/python" -m pip install --only-binary=:all: "numpy>=1.26,<3" "soundfile>=0.13,<1"
+          "$RUNNER_TEMP/audio-check/bin/python" tests/piano_audio.py
 
   backend:
     runs-on: ubuntu-latest

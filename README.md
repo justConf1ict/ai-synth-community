@@ -33,6 +33,8 @@ The included [VS Upright No. 1 recordings](https://github.com/sgossner/VSCO-2-CE
 
 Use 1–48 short mono or stereo PCM WAVs, up to 15 seconds each and 96 MB combined. For sets, include a pitch such as `C4`, `Db4` or `60` in each file name. Optional velocity tags include `pp`, `mf`, `f` or `v1` through `v127`. For example, `Keys_C4_v78_rr1.wav` and `Keys_C4_v78_rr2.wav` alternate. Middle C is MIDI 60. If one file has no pitch tag, its starting root is C4. The player picks the closest recorded key, then the closest velocity. Use closely spaced recordings for a more natural range.
 
+The built-in recordings have per-key microphone timing and balance corrections. A mono speaker should still reproduce the melody around G4, C5 and G5. To check a replacement bank, run `python tests/piano_audio.py` from `frontend/` with NumPy and SoundFile installed. CI measures the first second of each take in stereo and mono, including a separate check around the fundamental.
+
 ## Optional AI and saved patches
 
 Run the [Scala backend](docs/backend-mvp.md) with JDK 21, sbt and a dedicated PostgreSQL database. The frontend proxies `/api` to `127.0.0.1:8080` by default. A failed health check leaves the local instrument available. The backend listens on loopback. Use it as a local development service.
