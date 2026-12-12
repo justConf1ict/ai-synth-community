@@ -1,0 +1,284 @@
+[
+  {
+    "file": "C1_pp_RR1.flac",
+    "root": 24,
+    "velocity": 38,
+    "sha256": "ba404d4f4631d3a50950211c1aeafb43b11cb52d8ff652389a32da46925e8872"
+  },
+  {
+    "file": "C1_mf_RR2.flac",
+    "root": 24,
+    "velocity": 78,
+    "sha256": "ccf8141047462787fadd6611b97f084e5aef9c495e9f0d431ccc94385f1d24f5"
+  },
+  {
+    "file": "C1_f_RR1.flac",
+    "root": 24,
+    "velocity": 116,
+    "sha256": "8ac07d47dddc9655a5228f8791ff478a0fb43e69ef72b674be88d4ec76026c21"
+  },
+  {
+    "file": "G1_pp_RR1.flac",
+    "root": 31,
+    "velocity": 38,
+    "sha256": "75aa1f7cf907170cdb647473c2a5c2fe3d80cbf1d14ea823781781040239fbc0"
+  },
+  {
+    "file": "G1_mf_RR1.flac",
+    "root": 31,
+    "velocity": 78,
+    "sha256": "f1bcf964f79fb3aacd27bf6ef9fae7442bdf00badbaa1ee8206ee108ffdd647f"
+  },
+  {
+    "file": "G1_mf_RR2.flac",
+    "root": 31,
+    "velocity": 78,
+    "sha256": "f0245bc5e5a7cecb0918cd7eaf1778cabd0f88cb2a85244e5b6665592ab55b42"
+  },
+  {
+    "file": "G1_f_RR2.flac",
+    "root": 31,
+    "velocity": 116,
+    "sha256": "6db8eddea5739a8ed982bb26ab63c57bc81eeae948192fcd22d716a922ff6b55"
+  },
+  {
+    "file": "C2_pp_RR1.flac",
+    "root": 36,
+    "velocity": 38,
+    "sha256": "3058b18da507e1f1c6b507d1875dadc34da62492eb81fd99d2be0dcf73d3aa4b"
+  },
+  {
+    "file": "C2_mf_RR1.flac",
+    "root": 36,
+    "velocity": 78,
+    "sha256": "b21351aa6c29592ab2d56d0936eae023a974a5557e8bf45b5fdec67bd9cabedd"
+  },
+  {
+    "file": "C2_mf_RR2.flac",
+    "root": 36,
+    "velocity": 78,
+    "sha256": "3179d3956b0b2b70ea3d215cc9ab744a7f4a911d71fb61f950cf092cf4064191"
+  },
+  {
+    "file": "C2_f_RR1.flac",
+    "root": 36,
+    "velocity": 116,
+    "sha256": "043076e97bb27d1cd2d9a16e3e7014b9816f3f364708dfa13dc9a079962bae97"
+  },
+  {
+    "file": "G2_pp_RR1.flac",
+    "root": 43,
+    "velocity": 38,
+    "sha256": "ae430077785534151ba0bbc86dc0013a2778cf1318f1ad5fb5b41253d8c6c555"
+  },
+  {
+    "file": "G2_mf_RR1.flac",
+    "root": 43,
+    "velocity": 78,
+    "sha256": "f7b358eefc144bc210e57ba7f90c065979b7270e41736adaa1d148cad1825150"
+  },
+  {
+    "file": "G2_mf_RR2.flac",
+    "root": 43,
+    "velocity": 78,
+    "sha256": "24f79eff40b8dfacdf3c69688e16fd8343e5851d71d7d16034454db41e191fb9"
+  },
+  {
+    "file": "G2_f_RR1.flac",
+    "root": 43,
+    "velocity": 116,
+    "sha256": "3f0a9705f596f7250eaafcad5981468844287a4737daa88212998069af4c2b4d"
+  },
+  {
+    "file": "C3_pp_RR1.flac",
+    "root": 48,
+    "velocity": 38,
+    "sha256": "8d52709ed6aa3227512f35461bf4fb885cf743a359a5135959de5df77b64accf"
+  },
+  {
+    "file": "C3_mf_RR1.flac",
+    "root": 48,
+    "velocity": 78,
+    "sha256": "7ca349dd02f71b8e00abfdf3b4d704fe5041dde19e7de226c69c73133581691f"
+  },
+  {
+    "file": "C3_mf_RR2.flac",
+    "root": 48,
+    "velocity": 78,
+    "sha256": "dd352f578fdc77e93d087beeec1921481183ee139da80581f1d70600194c1505"
+  },
+  {
+    "file": "C3_f_RR1.flac",
+    "root": 48,
+    "velocity": 116,
+    "sha256": "5644673928ec64e6716e86e64eed4d48788d67b6d73171c9a98d0aaa352ce07b"
+  },
+  {
+    "file": "G3_pp_RR1.flac",
+    "root": 55,
+    "velocity": 38,
+    "sha256": "fb9924c8f2275851aa2b7edc6bc3f3bfe16984b16f7e12537654d7184ff777ab"
+  },
+  {
+    "file": "G3_mf_RR1.flac",
+    "root": 55,
+    "velocity": 78,
+    "sha256": "731158f003604b14797255cf61b5f510c9d0cb39ea3c425c52708585c5f6853a"
+  },
+  {
+    "file": "G3_mf_RR2.flac",
+    "root": 55,
+    "velocity": 78,
+    "sha256": "9aa11b9ec7e80496b19d98b59b98083e69122990b2c1f13944caed6672a06698"
+  },
+  {
+    "file": "G3_f_RR1.flac",
+    "root": 55,
+    "velocity": 116,
+    "sha256": "1995bcb749fa45fbc37e0c7770ed423513722057cb9644f701ad56b8c10aa395"
+  },
+  {
+    "file": "C4_pp_RR1.flac",
+    "root": 60,
+    "velocity": 38,
+    "sha256": "60f5f8662f257b65e55d88b2b740223ee6ce1180da811d316f1261eaa174fe79"
+  },
+  {
+    "file": "C4_mf_RR1.flac",
+    "root": 60,
+    "velocity": 78,
+    "sha256": "ecdf4e87e097a1bc6fbd61b130ebc7b529571a2a31d52b7588a19688a50d8620"
+  },
+  {
+    "file": "C4_mf_RR2.flac",
+    "root": 60,
+    "velocity": 78,
+    "sha256": "9655c27629f28b92fa9380cfd929cd3f6eb040771e6c5a89874d255b5c010e17"
+  },
+  {
+    "file": "C4_f_RR1.flac",
+    "root": 60,
+    "velocity": 116,
+    "sha256": "219b2f34ed47c3455946be10580270591965ed51c058d9a43bffb56c6f5cd265"
+  },
+  {
+    "file": "G4_pp_RR1.flac",
+    "root": 67,
+    "velocity": 38,
+    "sha256": "84250d7c6c0879f8500aed841e3598683ec7cb0acbb27382ebf04c2afcc33ce0"
+  },
+  {
+    "file": "G4_mf_RR1.flac",
+    "root": 67,
+    "velocity": 78,
+    "sha256": "79387f1da0cbe96f3c4d249c4ed2412e4db149e2bf91c85129ed5c2413b10608"
+  },
+  {
+    "file": "G4_mf_RR2.flac",
+    "root": 67,
+    "velocity": 78,
+    "sha256": "1f7c9e6197ccd794d9555704eb99f4aaab3393296de261cc369334e891521323"
+  },
+  {
+    "file": "G4_f_RR1.flac",
+    "root": 67,
+    "velocity": 116,
+    "sha256": "a9f2ea32148f2946912bb2bcb6ed18194815d58dcdd1a56221409befad8c4a6a"
+  },
+  {
+    "file": "C5_pp_RR1.flac",
+    "root": 72,
+    "velocity": 38,
+    "sha256": "77fb3e3bf589145bb16edc2cd5515fb30aa61304ec4a885a5818d4643e94235c"
+  },
+  {
+    "file": "C5_mf_RR1.flac",
+    "root": 72,
+    "velocity": 78,
+    "sha256": "8e1dd5bbd19ec51330fa29c86ffe90ec31c6a8a8bd88c342c1917ebbc2bcf857"
+  },
+  {
+    "file": "C5_mf_RR2.flac",
+    "root": 72,
+    "velocity": 78,
+    "sha256": "be8c66b824154b467e44cf35ad532320e5f34f798dc082764fc44f76efe5d2af"
+  },
+  {
+    "file": "C5_f_RR1.flac",
+    "root": 72,
+    "velocity": 116,
+    "sha256": "7c0aac6962ca3020fe4d16ee306fc7616d8678713651fa66412e39301c6198bf"
+  },
+  {
+    "file": "G5_pp_RR1.flac",
+    "root": 79,
+    "velocity": 38,
+    "sha256": "3f619652840b41fbcc40606e4d957230e1ef7a1b52f65a5858aa83ac9eb9e32a"
+  },
+  {
+    "file": "G5_mf_RR1.flac",
+    "root": 79,
+    "velocity": 78,
+    "sha256": "c5a2384fb80554863f802dacdd140330f5e21320137f49571b061c46a05e5ccd"
+  },
+  {
+    "file": "G5_mf_RR2.flac",
+    "root": 79,
+    "velocity": 78,
+    "sha256": "9141ac5db5bdf46b5f26317b7586b6cd057af28b283bc78ac0a3098cea3ef1c2"
+  },
+  {
+    "file": "G5_f_RR1.flac",
+    "root": 79,
+    "velocity": 116,
+    "sha256": "a771906ca965e79cea5ca9d8a6d59de8f22b0dbf4a3760d7cf651558ea777f76"
+  },
+  {
+    "file": "C6_pp_RR1.flac",
+    "root": 84,
+    "velocity": 38,
+    "sha256": "9ca626e604c7c42e1dae519c54b2b98aaf140ce04a434666838cb3aab0f12246"
+  },
+  {
+    "file": "C6_mf_RR1.flac",
+    "root": 84,
+    "velocity": 78,
+    "sha256": "116225cd224b236c1b9343c7ca787f13ab53527ad281d58c7ebb15e37e8d5a50"
+  },
+  {
+    "file": "C6_mf_RR2.flac",
+    "root": 84,
+    "velocity": 78,
+    "sha256": "eddbb3190d160aa78403cfe96bf77a23da62c71d0ce9b56eb2a66c1e7b9027dc"
+  },
+  {
+    "file": "C6_f_RR1.flac",
+    "root": 84,
+    "velocity": 116,
+    "sha256": "690b165624e6aafe5dbb79bb83e8d0788c14d71183408b47c8141fb6e686f9eb"
+  },
+  {
+    "file": "G6_pp_RR1.flac",
+    "root": 91,
+    "velocity": 38,
+    "sha256": "a5d8aa8167d4946ee9700fca6ca2a56fb85443eba42c3a22623c3105767f9241"
+  },
+  {
+    "file": "G6_mf_RR1.flac",
+    "root": 91,
+    "velocity": 78,
+    "sha256": "7051ea227766333d36e5a78a4824849831ba807b50db9ed8cff08dc9ac2f9f8b"
+  },
+  {
+    "file": "G6_mf_RR2.flac",
+    "root": 91,
+    "velocity": 78,
+    "sha256": "090305946e25296a57390e9c82452b9d861d2e445b6f7a5c5522f290d73a2812"
+  },
+  {
+    "file": "G6_f_RR1.flac",
+    "root": 91,
+    "velocity": 116,
+    "sha256": "c34844764bbd3b6b3d110720d80d44a933dcc7b416d562e83851d79f94dce391"
+  }
+]

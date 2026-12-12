@@ -1,0 +1,77 @@
+name: Studio checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: synth_test
+          POSTGRES_DB: synth_test
+          POSTGRES_PASSWORD: ephemeral-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U synth_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - run: sbt -batch test
+      - name: Check the HTTP API against temporary PostgreSQL and a local provider fixture
+        env:
+          DB_NAME: synth_test
+          DB_USER: synth_test
+          DB_PASSWORD: ephemeral-ci-only
+          SYNTH_LLM_BASE_URL: http://127.0.0.1:19191/v1
+          SYNTH_LLM_MODEL: protocol-fixture
+        run: |
+          sbt -batch run > "$RUNNER_TEMP/server.log" 2>&1 &
+          backend=$!
+          trap 'kill "$backend" 2>/dev/null || true' EXIT
+          for attempt in {1..90}; do
+            if curl -fsS http://127.0.0.1:8080/api/health > /dev/null 2>&1; then
+              python3 tests/http_acceptance.py --model-port 19191
+              exit 0
+            fi
+            if ! kill -0 "$backend" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          tail -80 "$RUNNER_TEMP/server.log"
+          exit 1

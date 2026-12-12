@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* AI SYNTH studio: sharp ink / ivory / vermilion print palette, serif type, no rounded corners. */
+@theme {
+  --color-ink: #10100f;
+  --color-ivory: #faf2ef;
+  --color-vermilion: #fd5e34;
+  --color-alert: #b3261e;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "onum" 0, "lnum";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-vermilion);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-vermilion);
+  }
+
+  input,
+  textarea,
+  select {
+    border-radius: 0;
+  }
+}
+
+@layer components {
+  /* Formula input with a mirrored, transparent copy for in-place error marks. Both layers share metrics. */
+  .formula-box:focus-within {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .formula-box:has(input[aria-invalid="true"]) {
+    border-color: var(--color-alert);
+  }
+
+  .formula-text {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    line-height: 1.5rem;
+    padding: 0.85rem 1rem;
+    letter-spacing: 0;
+  }
+
+  .formula-error-mark {
+    background-color: color-mix(in srgb, var(--color-alert) 14%, transparent);
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--color-alert);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+    text-decoration-skip-ink: none;
+  }
+
+  /* Encoded chevron for the native table select; sizing and placement are Tailwind utilities on the element. */
+  .table-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2310100f' stroke-width='1.6'/%3E%3C/svg%3E");
+  }
+
+  /* WT position range: a hairline track filled to --fill, with a square ink thumb. */
+  .wt-range {
+    --fill: 0%;
+    appearance: none;
+    width: 100%;
+    height: 1.75rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .wt-range::-webkit-slider-runnable-track {
+    height: 3px;
+    background: linear-gradient(
+      to right,
+      var(--color-ink) 0 var(--fill),
+      color-mix(in srgb, var(--color-ink) 30%, transparent) var(--fill) 100%
+    );
+  }
+
+  .wt-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: calc((3px - 1.25rem) / 2);
+    background: var(--color-ink);
+    border: 2px solid var(--color-ivory);
+    border-radius: 0;
+  }
+
+  .wt-range::-moz-range-track {
+    height: 3px;
+    background: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+
+  .wt-range::-moz-range-progress {
+    height: 3px;
+    background: var(--color-ink);
+  }
+
+  .wt-range::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--color-ink);
+    border: 2px solid var(--color-ivory);
+    border-radius: 0;
+  }
+
+  .wt-range:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  /* Audition keyboard on the black bar. Black keys sit inside the preceding white key's slot. */
+  .keyboard-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ivory) 40%, transparent) transparent;
+  }
+
+  .key {
+    position: absolute;
+    display: block;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition: background-color 60ms linear;
+  }
+
+  .key-white {
+    inset: 0;
+    background: var(--color-ivory);
+    border-right: 1px solid var(--color-ink);
+  }
+
+  .key-white:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-vermilion) 18%, var(--color-ivory));
+  }
+
+  .key-white[aria-pressed="true"] {
+    background: var(--color-vermilion);
+  }
+
+  .key-black {
+    z-index: 1;
+    top: 0;
+    right: -30%;
+    width: 60%;
+    height: 60%;
+    background: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    border-top: 0;
+    box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--color-ivory) 18%, transparent);
+  }
+
+  .key-black:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-vermilion) 35%, var(--color-ink));
+  }
+
+  .key-black[aria-pressed="true"] {
+    background: var(--color-vermilion);
+  }
+
+  .key:focus-visible {
+    z-index: 2;
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: -2px;
+  }
+
+  .key:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .key-label {
+    position: absolute;
+    left: 0.25rem;
+    bottom: 0.2rem;
+    font-size: 0.6rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+    pointer-events: none;
+  }
+
+  /* Side sheet entry animation; layout, border and backdrop are Tailwind utilities in SideDialog. */
+  @media (prefers-reduced-motion: no-preference) {
+    .side-sheet-left[open] {
+      animation: sheet-in-left 160ms ease-out;
+    }
+
+    .side-sheet-right[open] {
+      animation: sheet-in-right 160ms ease-out;
+    }
+  }
+}
+
+@keyframes sheet-in-left {
+  from {
+    transform: translateX(-1.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+}
